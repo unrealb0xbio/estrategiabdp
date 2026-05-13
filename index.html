@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estrategia Mensual Completa - Bowling de Paso</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f3f4f6;
+        }
+        /* Custom scrollbar for table */
+        .table-container::-webkit-scrollbar {
+            height: 8px;
+        }
+        .table-container::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+            border-radius: 4px;
+        }
+        .table-container::-webkit-scrollbar-thumb {
+            background: #cbd5e1; 
+            border-radius: 4px;
+        }
+        .table-container::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8; 
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8 relative">
+
+    <div class="max-w-5xl mx-auto bg-white rounded-xl shadow-lg overflow-hidden">
+        
+        <!-- Header -->
+        <div class="bg-indigo-600 text-white p-8 text-center">
+            <h1 class="text-4xl font-bold mb-2">Estrategia Mensual</h1>
+            <h2 class="text-2xl font-light">Bowling de Paso</h2>
+            <div class="mt-6 inline-block bg-white text-indigo-600 px-6 py-2 rounded-full font-semibold shadow">
+                "El plan fácil para volver a juntarse"
+            </div>
+        </div>
+
+        <div class="p-8">
+            <!-- Objective -->
+            <div class="mb-10 text-center bg-gray-50 p-6 rounded-lg border border-gray-100">
+                <h3 class="text-xl font-bold text-gray-800 mb-2">Concepto Central</h3>
+                <p class="text-gray-600 text-lg">
+                    No vendemos solo "venir a jugar al bowling". Vendemos:<br>
+                    <span class="font-bold text-indigo-600 text-xl block mt-2">salida resuelta + comida + juego + risas + cumpleaños sin complicarse.</span>
+                </p>
+                <div class="flex flex-wrap justify-center gap-2 mt-4">
+                    <span class="bg-indigo-100 text-indigo-800 text-xs px-2 py-1 rounded">Interacción</span>
+                    <span class="bg-indigo-100 text-indigo-800 text-xs px-2 py-1 rounded">Reservas</span>
+                    <span class="bg-indigo-100 text-indigo-800 text-xs px-2 py-1 rounded">Cumpleaños</span>
+                    <span class="bg-indigo-100 text-indigo-800 text-xs px-2 py-1 rounded">Parejas & Amigos</span>
+                </div>
+            </div>
+
+            <!-- 4 Reels Section (Interactive) -->
+            <div class="mb-12">
+                <h3 class="text-2xl font-bold text-gray-800 border-b-2 border-indigo-100 pb-2 mb-6 flex items-center">
+                    <i class="fa-solid fa-video text-indigo-500 mr-3"></i> 4 Videos (Reels) del Mes
+                </h3>
+                <p class="text-sm text-gray-500 mb-4 italic">Haz clic en cada Reel para ver el guion, tomas y detalles de ejecución.</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    
+                    <!-- Reel 1 Card -->
+                    <div onclick="openModal('modalReel1')" class="cursor-pointer transition transform hover:-translate-y-1 hover:shadow-md bg-indigo-50 p-5 rounded-lg border border-indigo-200 relative group">
+                        <div class="absolute -top-3 -left-3 bg-indigo-500 text-white w-8 h-8 rounded-full flex items-center justify-center font-bold shadow">1</div>
+                        <h4 class="font-bold text-indigo-800 text-lg mb-2 group-hover:underline">El grupo que nunca sabe qué hacer</h4>
+                        <p class="text-sm text-gray-600 mb-2"><i class="fa-solid fa-bullseye mr-1"></i> Atraer público nuevo</p>
+                        <p class="text-xs text-indigo-600 font-semibold mt-2 flex items-center"><i class="fa-solid fa-hand-pointer mr-1"></i> Ver Guion y Tomas</p>
+                    </div>
+
+                    <!-- Reel 2 Card -->
+                    <div onclick="openModal('modalReel2')" class="cursor-pointer transition transform hover:-translate-y-1 hover:shadow-md bg-pink-50 p-5 rounded-lg border border-pink-200 relative group">
+                        <div class="absolute -top-3 -left-3 bg-pink-500 text-white w-8 h-8 rounded-full flex items-center justify-center font-bold shadow">2</div>
+                        <h4 class="font-bold text-pink-800 text-lg mb-2 group-hover:underline">Una cita distinta</h4>
+                        <p class="text-sm text-gray-600 mb-2"><i class="fa-solid fa-heart mr-1"></i> Plan de pareja</p>
+                        <p class="text-xs text-pink-600 font-semibold mt-2 flex items-center"><i class="fa-solid fa-hand-pointer mr-1"></i> Ver Guion y Tomas</p>
+                    </div>
+
+                    <!-- Reel 3 Card -->
+                    <div onclick="openModal('modalReel3')" class="cursor-pointer transition transform hover:-translate-y-1 hover:shadow-md bg-yellow-50 p-5 rounded-lg border border-yellow-200 relative group">
+                        <div class="absolute -top-3 -left-3 bg-yellow-500 text-white w-8 h-8 rounded-full flex items-center justify-center font-bold shadow">3</div>
+                        <h4 class="font-bold text-yellow-800 text-lg mb-2 group-hover:underline">Cumpleaños sin complicarte</h4>
+                        <p class="text-sm text-gray-600 mb-2"><i class="fa-solid fa-cake-candles mr-1"></i> Consultas para cumples</p>
+                        <p class="text-xs text-yellow-600 font-semibold mt-2 flex items-center"><i class="fa-solid fa-hand-pointer mr-1"></i> Ver Guion y Tomas</p>
+                    </div>
+
+                    <!-- Reel 4 Card -->
+                    <div onclick="openModal('modalReel4')" class="cursor-pointer transition transform hover:-translate-y-1 hover:shadow-md bg-green-50 p-5 rounded-lg border border-green-200 relative group">
+                        <div class="absolute -top-3 -left-3 bg-green-500 text-white w-8 h-8 rounded-full flex items-center justify-center font-bold shadow">4</div>
+                        <h4 class="font-bold text-green-800 text-lg mb-2 group-hover:underline">Vení por una partida...</h4>
+                        <p class="text-sm text-gray-600 mb-2"><i class="fa-solid fa-utensils mr-1"></i> Mostrar experiencia completa</p>
+                        <p class="text-xs text-green-600 font-semibold mt-2 flex items-center"><i class="fa-solid fa-hand-pointer mr-1"></i> Ver Guion y Tomas</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 21 Stories Section -->
+            <div class="mb-12">
+                <h3 class="text-2xl font-bold text-gray-800 border-b-2 border-indigo-100 pb-2 mb-6 flex items-center justify-between">
+                    <span><i class="fa-solid fa-mobile-screen text-indigo-500 mr-3"></i> 21 Historias Diarias</span>
+                    <button onclick="toggleTable()" class="text-sm bg-indigo-100 text-indigo-700 px-3 py-1 rounded hover:bg-indigo-200 transition">Ver Tabla Completa</button>
+                </h3>
+                
+                <div class="flex flex-col md:flex-row gap-4 mb-6">
+                    <div class="flex-1 bg-gray-50 rounded p-4 text-center border-t-4 border-indigo-400 shadow-sm">
+                        <h4 class="font-semibold text-gray-700">Secuencia Cumples</h4>
+                        <p class="text-xs text-gray-500 text-left mt-2">1. ¿No querés complicarte? (Encuesta)<br>2. Resolvés todo acá (Tomas locales)<br>3. Mandá CUMPLE (CTA)</p>
+                    </div>
+                    <div class="flex-1 bg-gray-50 rounded p-4 text-center border-t-4 border-pink-400 shadow-sm">
+                        <h4 class="font-semibold text-gray-700">Secuencia Amigos</h4>
+                        <p class="text-xs text-gray-500 text-left mt-2">1. El grupo que patea la salida (Caja)<br>2. Bowling + comida (Clips)<br>3. Mandá RESERVA (CTA)</p>
+                    </div>
+                    <div class="flex-1 bg-gray-50 rounded p-4 text-center border-t-4 border-yellow-400 shadow-sm">
+                        <h4 class="font-semibold text-gray-700">Secuencia Pareja</h4>
+                        <p class="text-xs text-gray-500 text-left mt-2">1. Cita sin vueltas (Foto)<br>2. Juegan y comen (Clips)<br>3. ¿Irías? (Encuesta)</p>
+                    </div>
+                </div>
+
+                <!-- Hidden Table -->
+                <div id="storiesTableContainer" class="hidden mt-4 border border-gray-200 rounded-lg overflow-hidden">
+                    <div class="overflow-x-auto table-container">
+                        <table class="w-full text-sm text-left text-gray-500">
+                            <thead class="text-xs text-gray-700 uppercase bg-gray-100">
+                                <tr>
+                                    <th scope="col" class="px-4 py-3 w-12">Día</th>
+                                    <th scope="col" class="px-4 py-3 w-24">Objetivo</th>
+                                    <th scope="col" class="px-4 py-3">Historia (Texto)</th>
+                                    <th scope="col" class="px-4 py-3">Toma / Visual</th>
+                                    <th scope="col" class="px-4 py-3 w-48">Sticker / CTA</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-4 py-2 font-medium text-gray-900">1</td>
+                                    <td class="px-4 py-2"><span class="bg-blue-100 text-blue-800 text-xs px-2 py-0.5 rounded">Interacción</span></td>
+                                    <td class="px-4 py-2">“Pregunta seria: ¿venís a divertirte o a ganar?”</td>
+                                    <td class="px-4 py-2">Video de alguien por tirar la bocha</td>
+                                    <td class="px-4 py-2 text-indigo-600 font-semibold">Encuesta: “A divertirme / A ganar”</td>
+                                </tr>
+                                <tr class="bg-gray-50 border-b hover:bg-gray-100">
+                                    <td class="px-4 py-2 font-medium text-gray-900">2</td>
+                                    <td class="px-4 py-2"><span class="bg-green-100 text-green-800 text-xs px-2 py-0.5 rounded">Amigos</span></td>
+                                    <td class="px-4 py-2">“En todo grupo hay uno que se toma el bowling demasiado en serio.”</td>
+                                    <td class="px-4 py-2">Video de festejo exagerado</td>
+                                    <td class="px-4 py-2 text-indigo-600 font-semibold">Caja: “¿Quién es en tu grupo?”</td>
+                                </tr>
+                                <tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-4 py-2 font-medium text-gray-900">3</td>
+                                    <td class="px-4 py-2"><span class="bg-yellow-100 text-yellow-800 text-xs px-2 py-0.5 rounded">Cumpleaños</span></td>
+                                    <td class="px-4 py-2">“Organizar un cumple en casa puede ser un montón.”</td>
+                                    <td class="px-4 py-2">Foto/video de cumple en el local</td>
+                                    <td class="px-4 py-2 text-indigo-600 font-semibold">CTA: “Mandanos CUMPLE y te pasamos info”</td>
+                                </tr>
+                                <tr class="bg-gray-50 border-b hover:bg-gray-100">
+                                    <td class="px-4 py-2 font-medium text-gray-900">4</td>
+                                    <td class="px-4 py-2"><span class="bg-pink-100 text-pink-800 text-xs px-2 py-0.5 rounded">Parejas</span></td>
+                                    <td class="px-4 py-2">“Plan de cita: comida, juego y revancha.”</td>
+                                    <td class="px-4 py-2">Pareja jugando o comiendo</td>
+                                    <td class="px-4 py-2 text-indigo-600 font-semibold">Encuesta: “¿Irías? Sí / Obvio”</td>
+                                </tr>
+                                <tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-4 py-2 font-medium text-gray-900">5</td>
+                                    <td class="px-4 py-2"><span class="bg-purple-100 text-purple-800 text-xs px-2 py-0.5 rounded">Comunidad</span></td>
+                                    <td class="px-4 py-2">“Hace cuánto no venís al bowling?”</td>
+                                    <td class="px-4 py-2">Foto del local o pista</td>
+                                    <td class="px-4 py-2 text-indigo-600 font-semibold">Caja de respuestas</td>
+                                </tr>
+                                <tr class="bg-gray-50 border-b hover:bg-gray-100">
+                                    <td class="px-4 py-2 font-medium text-gray-900">6</td>
+                                    <td class="px-4 py-2"><span class="bg-red-100 text-red-800 text-xs px-2 py-0.5 rounded">Reservas</span></td>
+                                    <td class="px-4 py-2">“¿Ya tenés plan para el finde?”</td>
+                                    <td class="px-4 py-2">Video del ambiente del lugar</td>
+                                    <td class="px-4 py-2 text-indigo-600 font-semibold">CTA: “Consultá disponibilidad”</td>
+                                </tr>
+                                <tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-4 py-2 font-medium text-gray-900">7</td>
+                                    <td class="px-4 py-2"><span class="bg-orange-100 text-orange-800 text-xs px-2 py-0.5 rounded">Familia</span></td>
+                                    <td class="px-4 py-2">“Un plan donde juegan chicos y grandes.”</td>
+                                    <td class="px-4 py-2">Familia jugando</td>
+                                    <td class="px-4 py-2 text-indigo-600 font-semibold">Encuesta: “¿Plan familiar? Sí / Lo necesito”</td>
+                                </tr>
+                                <tr class="bg-gray-50 border-b hover:bg-gray-100">
+                                    <td class="px-4 py-2 font-medium text-gray-900">8</td>
+                                    <td class="px-4 py-2"><span class="bg-teal-100 text-teal-800 text-xs px-2 py-0.5 rounded">Humor</span></td>
+                                    <td class="px-4 py-2">“El que dice ‘soy malísimo’ y después gana.”</td>
+                                    <td class="px-4 py-2">Video actuado de alguien ganando</td>
+                                    <td class="px-4 py-2 text-indigo-600 font-semibold">Sticker: “¿Conocés a alguien así?”</td>
+                                </tr>
+                                <tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-4 py-2 font-medium text-gray-900">9</td>
+                                    <td class="px-4 py-2"><span class="bg-lime-100 text-lime-800 text-xs px-2 py-0.5 rounded">Comida</span></td>
+                                    <td class="px-4 py-2">“Venís por una partida, te quedás por la comida.”</td>
+                                    <td class="px-4 py-2">Plano cerrado de comida</td>
+                                    <td class="px-4 py-2 text-indigo-600 font-semibold">Caja: “¿Qué pedirías?”</td>
+                                </tr>
+                                <tr class="bg-gray-50 border-b hover:bg-gray-100">
+                                    <td class="px-4 py-2 font-medium text-gray-900">10</td>
+                                    <td class="px-4 py-2"><span class="bg-cyan-100 text-cyan-800 text-xs px-2 py-0.5 rounded">Pool</span></td>
+                                    <td class="px-4 py-2">“Si no sale bowling, sale pool.”</td>
+                                    <td class="px-4 py-2">Video jugando al pool</td>
+                                    <td class="px-4 py-2 text-indigo-600 font-semibold">Encuesta: “Pool / Bowling”</td>
+                                </tr>
+                                 <tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-4 py-2 font-medium text-gray-900">11</td>
+                                    <td class="px-4 py-2"><span class="bg-yellow-100 text-yellow-800 text-xs px-2 py-0.5 rounded">Cumpleaños</span></td>
+                                    <td class="px-4 py-2">“Cumple sin limpiar después. Eso ya es ganar.”</td>
+                                    <td class="px-4 py-2">Video de cumple o mesa armada</td>
+                                    <td class="px-4 py-2 text-indigo-600 font-semibold">CTA: “Pedí info por mensaje”</td>
+                                </tr>
+                                <tr class="bg-gray-50 border-b hover:bg-gray-100">
+                                    <td class="px-4 py-2 font-medium text-gray-900">12</td>
+                                    <td class="px-4 py-2"><span class="bg-green-100 text-green-800 text-xs px-2 py-0.5 rounded">Amigos</span></td>
+                                    <td class="px-4 py-2">“Ese amigo que siempre pide revancha.”</td>
+                                    <td class="px-4 py-2">Video de grupo jugando</td>
+                                    <td class="px-4 py-2 text-indigo-600 font-semibold">Caja: “Etiquetalo mentalmente”</td>
+                                </tr>
+                                <tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-4 py-2 font-medium text-gray-900">13</td>
+                                    <td class="px-4 py-2"><span class="bg-red-100 text-red-800 text-xs px-2 py-0.5 rounded">Conversión</span></td>
+                                    <td class="px-4 py-2">“Hoy podés resolver la salida en un solo lugar.”</td>
+                                    <td class="px-4 py-2">Video: pista + comida + pool</td>
+                                    <td class="px-4 py-2 text-indigo-600 font-semibold">CTA: “Mandanos RESERVA”</td>
+                                </tr>
+                                <tr class="bg-gray-50 border-b hover:bg-gray-100">
+                                    <td class="px-4 py-2 font-medium text-gray-900">14</td>
+                                    <td class="px-4 py-2"><span class="bg-indigo-100 text-indigo-800 text-xs px-2 py-0.5 rounded">Prueba social</span></td>
+                                    <td class="px-4 py-2">“Momentos reales de quienes ya vinieron.”</td>
+                                    <td class="px-4 py-2">Repost de cliente o video de grupo</td>
+                                    <td class="px-4 py-2 text-indigo-600 font-semibold">CTA: “Subí tu historia y etiquetanos”</td>
+                                </tr>
+                                <tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-4 py-2 font-medium text-gray-900">15</td>
+                                    <td class="px-4 py-2"><span class="bg-pink-100 text-pink-800 text-xs px-2 py-0.5 rounded">Parejas</span></td>
+                                    <td class="px-4 py-2">“Salir a comer está bien. Salir a comer y jugar, mejor.”</td>
+                                    <td class="px-4 py-2">Pareja en mesa + pista</td>
+                                    <td class="px-4 py-2 text-indigo-600 font-semibold">Encuesta: “Cena clásica / Plan con juego”</td>
+                                </tr>
+                                <tr class="bg-gray-50 border-b hover:bg-gray-100">
+                                    <td class="px-4 py-2 font-medium text-gray-900">16</td>
+                                    <td class="px-4 py-2"><span class="bg-red-100 text-red-800 text-xs px-2 py-0.5 rounded">FOMO</span></td>
+                                    <td class="px-4 py-2">“No dejes que el finde termine en ‘no hicimos nada’.”</td>
+                                    <td class="px-4 py-2">Video dinámico del local con gente</td>
+                                    <td class="px-4 py-2 text-indigo-600 font-semibold">CTA: “Consultá para venir hoy”</td>
+                                </tr>
+                                <tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-4 py-2 font-medium text-gray-900">17</td>
+                                    <td class="px-4 py-2"><span class="bg-yellow-100 text-yellow-800 text-xs px-2 py-0.5 rounded">Cumpleaños</span></td>
+                                    <td class="px-4 py-2">“¿Estás buscando dónde festejar?”</td>
+                                    <td class="px-4 py-2">Foto/video de cumpleaños</td>
+                                    <td class="px-4 py-2 text-indigo-600 font-semibold">Encuesta: “Sí / Estoy averiguando”</td>
+                                </tr>
+                                <tr class="bg-gray-50 border-b hover:bg-gray-100">
+                                    <td class="px-4 py-2 font-medium text-gray-900">18</td>
+                                    <td class="px-4 py-2"><span class="bg-blue-100 text-blue-800 text-xs px-2 py-0.5 rounded">Interacción</span></td>
+                                    <td class="px-4 py-2">“¿Quién gana en tu grupo?”</td>
+                                    <td class="px-4 py-2">Video del tablero o tiro final</td>
+                                    <td class="px-4 py-2 text-indigo-600 font-semibold">Caja: “Nombre del campeón”</td>
+                                </tr>
+                                <tr class="bg-white border-b hover:bg-gray-50">
+                                    <td class="px-4 py-2 font-medium text-gray-900">19</td>
+                                    <td class="px-4 py-2"><span class="bg-orange-100 text-orange-800 text-xs px-2 py-0.5 rounded">Familia</span></td>
+                                    <td class="px-4 py-2">“Plan para venir con hijos, nietos o familia.”</td>
+                                    <td class="px-4 py-2">Familia compartiendo</td>
+                                    <td class="px-4 py-2 text-indigo-600 font-semibold">CTA: “También respondemos por FB”</td>
+                                </tr>
+                                <tr class="bg-gray-50 border-b hover:bg-gray-100">
+                                    <td class="px-4 py-2 font-medium text-gray-900">20</td>
+                                    <td class="px-4 py-2"><span class="bg-purple-100 text-purple-800 text-xs px-2 py-0.5 rounded">Comunidad</span></td>
+                                    <td class="px-4 py-2">“Los mejores momentos pasan cuando venís con tu gente.”</td>
+                                    <td class="px-4 py-2">Clips de amigos, pareja, familia</td>
+                                    <td class="px-4 py-2 text-indigo-600 font-semibold">Slider de emoción</td>
+                                </tr>
+                                <tr class="bg-white hover:bg-gray-50">
+                                    <td class="px-4 py-2 font-medium text-gray-900">21</td>
+                                    <td class="px-4 py-2"><span class="bg-red-100 text-red-800 text-xs px-2 py-0.5 rounded">Reserva</span></td>
+                                    <td class="px-4 py-2">“Último llamado para organizar tu salida o cumple.”</td>
+                                    <td class="px-4 py-2">Video del local + pista</td>
+                                    <td class="px-4 py-2 text-indigo-600 font-semibold">CTA: “Mandanos CUMPLE o RESERVA”</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Conversion Strategy Section -->
+            <div>
+                <h3 class="text-2xl font-bold text-gray-800 border-b-2 border-indigo-100 pb-2 mb-6 flex items-center">
+                    <i class="fa-solid fa-comments-dollar text-indigo-500 mr-3"></i> Reglas de Oro para Convertir
+                </h3>
+                
+                <div class="bg-blue-50 border-l-4 border-blue-500 p-5 rounded-r-lg mb-6">
+                    <p class="text-gray-800 font-bold mb-3 uppercase tracking-wide text-sm">
+                        Nunca dejarlos solo con respuesta automática.
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-white p-3 rounded shadow-sm border border-blue-100">
+                            <span class="text-xs font-bold text-blue-500 uppercase">Si responden por cumple:</span>
+                            <p class="text-sm text-gray-700 italic mt-1">"Buenísimo, ¿para qué fecha lo estarías pensando? Así te pasamos opciones."</p>
+                        </div>
+                        <div class="bg-white p-3 rounded shadow-sm border border-blue-100">
+                            <span class="text-xs font-bold text-green-500 uppercase">Si votan plan amigos:</span>
+                            <p class="text-sm text-gray-700 italic mt-1">"Gran plan. ¿Serían muchos? Te podemos orientar según el día."</p>
+                        </div>
+                        <div class="bg-white p-3 rounded shadow-sm border border-blue-100">
+                            <span class="text-xs font-bold text-pink-500 uppercase">Si responden plan pareja:</span>
+                            <p class="text-sm text-gray-700 italic mt-1">"Planazo. ¿Querés que te pasemos horarios para venir esta semana?"</p>
+                        </div>
+                        <div class="bg-white p-3 rounded shadow-sm border border-blue-100">
+                            <span class="text-xs font-bold text-yellow-600 uppercase">Si preguntan precios:</span>
+                            <p class="text-sm text-gray-700 italic mt-1">"Sí, te contamos. ¿Querés venir a jugar, comer algo o consultar por cumpleaños?"</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <div class="bg-gray-800 text-gray-300 p-6 text-center text-sm">
+            <p class="font-bold text-lg mb-2 text-white">Cierre Estratégico</p>
+            <p class="max-w-2xl mx-auto">La estrategia combina <span class="text-indigo-300">humor para atraer</span>, <span class="text-indigo-300">experiencia para generar deseo</span> y <span class="text-indigo-300">CTA claros para convertir</span>. Queremos que la gente piense: <em>"Esto me resuelve el plan."</em></p>
+        </div>
+    </div>
+
+    <!-- MODALS -->
+    <!-- Overlay -->
+    <div id="modalOverlay" class="fixed inset-0 bg-black bg-opacity-50 z-40 hidden transition-opacity" onclick="closeAllModals()"></div>
+
+    <!-- Modal Reel 1 -->
+    <div id="modalReel1" class="fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-white rounded-xl shadow-2xl z-50 w-11/12 md:w-3/4 lg:w-1/2 max-h-[90vh] overflow-y-auto hidden">
+        <div class="bg-indigo-600 p-4 sticky top-0 flex justify-between items-center z-10">
+            <h3 class="text-white font-bold text-lg"><i class="fa-solid fa-clapperboard mr-2"></i> Reel 1: "El grupo indeciso"</h3>
+            <button onclick="closeModal('modalReel1')" class="text-white hover:text-gray-200"><i class="fa-solid fa-xmark text-xl"></i></button>
+        </div>
+        <div class="p-6">
+            <div class="mb-4">
+                <span class="bg-indigo-100 text-indigo-800 text-xs px-2 py-1 rounded font-semibold uppercase">Objetivo: Atraer público nuevo</span>
+                <span class="bg-gray-100 text-gray-800 text-xs px-2 py-1 rounded font-semibold ml-2">Duración aprox: 15-20s</span>
+            </div>
+            
+            <h4 class="font-bold text-gray-800 border-b pb-1 mb-3">Hook (Primeros 3s)</h4>
+            <p class="text-lg font-medium text-indigo-600 mb-4 bg-indigo-50 p-3 rounded">“Cuando el grupo quiere salir, pero nadie propone nada…”</p>
+
+            <h4 class="font-bold text-gray-800 border-b pb-1 mb-3">Guion de Tomas (Ejecución)</h4>
+            <ul class="list-decimal pl-5 text-sm text-gray-700 space-y-2 mb-6">
+                <li><strong class="text-gray-900">Actuación (2-3s):</strong> Mostrar un chat de WhatsApp o amigos en ronda encogiéndose de hombros ("¿Qué hacemos?", "No sé"). <em>Necesitas: 3-4 personas.</em></li>
+                <li><strong class="text-gray-900">Transición rápida (0.5s):</strong> Corte abrupto al interior de Bowling de Paso iluminado.</li>
+                <li><strong class="text-gray-900">Acción (2s):</strong> Toma de una bocha rodando velozmente hacia los palos (desde atrás).</li>
+                <li><strong class="text-gray-900">Reacción (2s):</strong> El grupo festejando un chuza/spare, chocando los cinco.</li>
+                <li><strong class="text-gray-900">Variedad (2s):</strong> Clip muy corto jugando al pool (metiendo una bola).</li>
+                <li><strong class="text-gray-900">Comida (2s):</strong> Bandeja de comida llegando a la mesa o papas fritas siendo agarradas.</li>
+                <li><strong class="text-gray-900">Cierre (2s):</strong> Todos riéndose en la mesa.</li>
+            </ul>
+
+            <div class="bg-gray-50 p-4 rounded mb-4">
+                <h4 class="font-bold text-gray-800 mb-1">Voz en off sugerida</h4>
+                <p class="text-sm italic">“Ese grupo que nunca se pone de acuerdo también necesita un plan fácil: bowling, pool, comida y una excusa para volver a juntarse.”</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <h4 class="font-bold text-gray-800 mb-1">Copy (Descripción)</h4>
+                    <p class="text-xs text-gray-600 whitespace-pre-line">Hay grupos que tardan más en decidir qué hacer que en salir.
+                    Por eso existe el plan fácil: jugar una partida, comer algo rico y quedarse un rato más.
+                    Bowling, pool, comida y amigos en un solo lugar.
+                    
+                    <strong>Etiquetá al grupo que siempre dice: ‘vemos qué hacemos’.</strong></p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-gray-800 mb-1">Texto en Pantalla y CTA</h4>
+                    <p class="text-sm bg-indigo-100 p-2 rounded text-indigo-800 mb-2 font-medium">"Cuando nadie organiza nada... el bowling resuelve."</p>
+                    <p class="text-sm text-red-600 font-bold"><i class="fa-solid fa-arrow-pointer mr-1"></i> CTA: Mandanos "RESERVA" y consultá disponibilidad.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Reel 2 -->
+    <div id="modalReel2" class="fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-white rounded-xl shadow-2xl z-50 w-11/12 md:w-3/4 lg:w-1/2 max-h-[90vh] overflow-y-auto hidden">
+        <div class="bg-pink-600 p-4 sticky top-0 flex justify-between items-center z-10">
+            <h3 class="text-white font-bold text-lg"><i class="fa-solid fa-heart mr-2"></i> Reel 2: "Una cita distinta"</h3>
+            <button onclick="closeModal('modalReel2')" class="text-white hover:text-pink-200"><i class="fa-solid fa-xmark text-xl"></i></button>
+        </div>
+        <div class="p-6">
+            <div class="mb-4">
+                <span class="bg-pink-100 text-pink-800 text-xs px-2 py-1 rounded font-semibold uppercase">Objetivo: Plan de Parejas</span>
+                <span class="bg-gray-100 text-gray-800 text-xs px-2 py-1 rounded font-semibold ml-2">Duración aprox: 15s</span>
+            </div>
+            
+            <h4 class="font-bold text-gray-800 border-b pb-1 mb-3">Hook (Primeros 3s)</h4>
+            <p class="text-lg font-medium text-pink-600 mb-4 bg-pink-50 p-3 rounded">“Salir a cenar está bien… pero competir un rato cambia todo.”</p>
+
+            <h4 class="font-bold text-gray-800 border-b pb-1 mb-3">Guion de Tomas (Ejecución)</h4>
+            <ul class="list-decimal pl-5 text-sm text-gray-700 space-y-2 mb-6">
+                <li><strong class="text-gray-900">Intro (2s):</strong> Pareja entrando al local o agarrados de la mano caminando hacia la pista. <em>Necesitas: 1 pareja.</em></li>
+                <li><strong class="text-gray-900">Interacción (2s):</strong> Tomas de ambos eligiendo bochas (pueden bromear o empujarse suave).</li>
+                <li><strong class="text-gray-900">Acción (2s):</strong> Uno tira y el otro se ríe de fondo (o lo aplaude).</li>
+                <li><strong class="text-gray-900">Competencia (2s):</strong> Toma rápida del tablero mostrando puntajes.</li>
+                <li><strong class="text-gray-900">Reacción (2s):</strong> Festejo exagerado o burla amistosa del que va ganando.</li>
+                <li><strong class="text-gray-900">Comida/Cierre (3s):</strong> Comiendo algo en la mesa compartida y luego alejándose hacia la salida o zona de pool.</li>
+            </ul>
+
+            <div class="bg-gray-50 p-4 rounded mb-4">
+                <h4 class="font-bold text-gray-800 mb-1">Voz en off sugerida</h4>
+                <p class="text-sm italic">“Una salida en pareja no tiene que ser siempre lo mismo. A veces alcanza con jugar, comer algo rico y reírse de quién pierde.”</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <h4 class="font-bold text-gray-800 mb-1">Copy (Descripción)</h4>
+                    <p class="text-xs text-gray-600 whitespace-pre-line">Una cita también puede tener revancha.
+                    Venís, jugás una partida, comés algo rico y cortás la rutina con un plan distinto.
+                    
+                    Ideal para parejas que quieren salir sin caer siempre en lo mismo.
+                    
+                    <strong>¿Quién ganaría entre ustedes dos?</strong></p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-gray-800 mb-1">Texto en Pantalla y CTA</h4>
+                    <p class="text-sm bg-pink-100 p-2 rounded text-pink-800 mb-2 font-medium">"Una cita distinta.<br>Comida, juego y revancha incluida."</p>
+                    <p class="text-sm text-red-600 font-bold"><i class="fa-solid fa-bookmark mr-1"></i> CTA: Guardalo para tu próxima salida en pareja.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Reel 3 -->
+    <div id="modalReel3" class="fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-white rounded-xl shadow-2xl z-50 w-11/12 md:w-3/4 lg:w-1/2 max-h-[90vh] overflow-y-auto hidden">
+        <div class="bg-yellow-500 p-4 sticky top-0 flex justify-between items-center z-10">
+            <h3 class="text-white font-bold text-lg"><i class="fa-solid fa-cake-candles mr-2"></i> Reel 3: "Cumple sin complicarte"</h3>
+            <button onclick="closeModal('modalReel3')" class="text-white hover:text-yellow-100"><i class="fa-solid fa-xmark text-xl"></i></button>
+        </div>
+        <div class="p-6">
+            <div class="mb-4">
+                <span class="bg-yellow-100 text-yellow-800 text-xs px-2 py-1 rounded font-semibold uppercase">Objetivo: Vender Cumpleaños</span>
+                <span class="bg-gray-100 text-gray-800 text-xs px-2 py-1 rounded font-semibold ml-2">Duración aprox: 15-20s</span>
+            </div>
+            
+            <h4 class="font-bold text-gray-800 border-b pb-1 mb-3">Hook (Primeros 3s)</h4>
+            <p class="text-lg font-medium text-yellow-700 mb-4 bg-yellow-50 p-3 rounded">“Organizar un cumple en casa parece buena idea… hasta que empieza.”</p>
+
+            <h4 class="font-bold text-gray-800 border-b pb-1 mb-3">Guion de Tomas (Ejecución)</h4>
+            <ul class="list-decimal pl-5 text-sm text-gray-700 space-y-2 mb-6">
+                <li><strong class="text-gray-900">Actuación/B-roll (3s):</strong> Toma subjetiva mirando una mesa llena de vasos de plástico tirados, o una madre/padre con cara de agotamiento agarrándose la cabeza.</li>
+                <li><strong class="text-gray-900">Transición (0.5s):</strong> Sonido de "strike" de bowling y corte al local.</li>
+                <li><strong class="text-gray-900">Niños/Grupo (3s):</strong> Chicos (o adultos, según target) jugando y festejando en la pista.</li>
+                <li><strong class="text-gray-900">Tranquilidad (2s):</strong> Los padres/adultos sentados cómodos tomando algo, relajados.</li>
+                <li><strong class="text-gray-900">Festejo (2s):</strong> Soplando las velitas en la zona de mesas.</li>
+                <li><strong class="text-gray-900">Cierre (2s):</strong> El grupo entero saludando a la cámara feliz.</li>
+            </ul>
+
+            <div class="bg-gray-50 p-4 rounded mb-4">
+                <h4 class="font-bold text-gray-800 mb-1">Voz en off sugerida</h4>
+                <p class="text-sm italic">“Si este año querés festejar sin transformar tu casa en salón de eventos, traelo al bowling. Juegan, comen, se divierten y vos también disfrutás.”</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <h4 class="font-bold text-gray-800 mb-1">Copy (Descripción)</h4>
+                    <p class="text-xs text-gray-600 whitespace-pre-line">Hay cumpleaños que se disfrutan y otros que se sobreviven.
+                    En Bowling de Paso podés resolver el festejo en un solo lugar: juegos, comida y un espacio para que todos la pasen bien.
+                    
+                    Menos organización. Más disfrute.
+                    
+                    <strong>Mandanos “CUMPLE” y te pasamos la información.</strong></p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-gray-800 mb-1">Texto en Pantalla y CTA</h4>
+                    <p class="text-sm bg-yellow-100 p-2 rounded text-yellow-800 mb-2 font-medium">"Cumple resuelto.<br>Sin limpiar. Sin correr."</p>
+                    <p class="text-sm text-red-600 font-bold"><i class="fa-solid fa-paper-plane mr-1"></i> CTA: Consultá fechas disponibles por mensaje.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Reel 4 -->
+    <div id="modalReel4" class="fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-white rounded-xl shadow-2xl z-50 w-11/12 md:w-3/4 lg:w-1/2 max-h-[90vh] overflow-y-auto hidden">
+        <div class="bg-green-600 p-4 sticky top-0 flex justify-between items-center z-10">
+            <h3 class="text-white font-bold text-lg"><i class="fa-solid fa-utensils mr-2"></i> Reel 4: "Experiencia Completa"</h3>
+            <button onclick="closeModal('modalReel4')" class="text-white hover:text-green-200"><i class="fa-solid fa-xmark text-xl"></i></button>
+        </div>
+        <div class="p-6">
+            <div class="mb-4">
+                <span class="bg-green-100 text-green-800 text-xs px-2 py-1 rounded font-semibold uppercase">Objetivo: Mostrar todo el local</span>
+                <span class="bg-gray-100 text-gray-800 text-xs px-2 py-1 rounded font-semibold ml-2">Duración aprox: 15s</span>
+            </div>
+            
+            <h4 class="font-bold text-gray-800 border-b pb-1 mb-3">Hook (Primeros 3s)</h4>
+            <p class="text-lg font-medium text-green-700 mb-4 bg-green-50 p-3 rounded">“Venís por una partida… pero terminás quedándote por todo lo demás.”</p>
+
+            <h4 class="font-bold text-gray-800 border-b pb-1 mb-3">Guion de Tomas (Estilo dinámico)</h4>
+            <ul class="list-decimal pl-5 text-sm text-gray-700 space-y-2 mb-6">
+                <li><strong class="text-gray-900">Bowling (2s):</strong> Toma rápida de la pista y una bocha golpeando los palos.</li>
+                <li><strong class="text-gray-900">Comida (2s):</strong> Plano detalle de una hamburguesa/pizza tentadora saliendo de cocina o en la mesa.</li>
+                <li><strong class="text-gray-900">Bebida (1s):</strong> Pinta de cerveza o gaseosa siendo apoyada en la mesa.</li>
+                <li><strong class="text-gray-900">Pool (2s):</strong> Tiro de apertura rompiendo el triángulo de bolas de pool.</li>
+                <li><strong class="text-gray-900">Ambiente (2s):</strong> Toma general del local con luces y gente pasándola bien.</li>
+                <li><strong class="text-gray-900">Cierre (2s):</strong> Placa final de texto: "¿Cuándo venís?".</li>
+            </ul>
+
+            <div class="bg-gray-50 p-4 rounded mb-4">
+                <h4 class="font-bold text-gray-800 mb-1">Voz en off sugerida</h4>
+                <p class="text-sm italic">“Bowling de Paso no es solo venir a jugar. Es comer algo rico, compartir con tu gente y resolver la salida sin pensar demasiado.”</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <h4 class="font-bold text-gray-800 mb-1">Copy (Descripción)</h4>
+                    <p class="text-xs text-gray-600 whitespace-pre-line">A veces el mejor plan es el más simple:
+                    venir con tu grupo, jugar una partida, pedir algo rico y quedarse un rato más.
+                    
+                    Bowling, pool, comida y salida resuelta en un solo lugar.
+                    
+                    <strong>Guardalo para este finde.</strong></p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-gray-800 mb-1">Texto en Pantalla y CTA</h4>
+                    <p class="text-sm bg-green-100 p-2 rounded text-green-800 mb-2 font-medium">"Bowling + pool + comida.<br>Todo en un solo plan."</p>
+                    <p class="text-sm text-red-600 font-bold"><i class="fa-solid fa-message mr-1"></i> CTA: Mandanos mensaje y consultá.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Modal functions
+        function openModal(id) {
+            document.getElementById('modalOverlay').classList.remove('hidden');
+            document.getElementById(id).classList.remove('hidden');
+            document.body.style.overflow = 'hidden'; // Prevent scrolling background
+        }
+
+        function closeModal(id) {
+            document.getElementById('modalOverlay').classList.add('hidden');
+            document.getElementById(id).classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        function closeAllModals() {
+            document.getElementById('modalOverlay').classList.add('hidden');
+            const modals = ['modalReel1', 'modalReel2', 'modalReel3', 'modalReel4'];
+            modals.forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+            document.body.style.overflow = 'auto';
+        }
+
+        // Toggle Table
+        function toggleTable() {
+            const table = document.getElementById('storiesTableContainer');
+            const btn = event.currentTarget;
+            if (table.classList.contains('hidden')) {
+                table.classList.remove('hidden');
+                btn.textContent = "Ocultar Tabla";
+                // Scroll slightly to show table
+                setTimeout(() => {
+                    table.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }, 100);
+            } else {
+                table.classList.add('hidden');
+                btn.textContent = "Ver Tabla Completa";
+            }
+        }
+    </script>
+</body>
+</html>
